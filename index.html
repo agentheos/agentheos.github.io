@@ -129,6 +129,85 @@
   .quote { font: 13px/1.6 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; color: #D9A55B; background: var(--bg);
     border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 0 0 var(--s2); }
 
+  /* stats strip under the film */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: var(--s4); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .stats div { padding: var(--s3) var(--s2); text-align: center; border-left: 1px solid var(--line); }
+  .stats div:first-child { border-left: 0; }
+  .stats b { display: block; font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  .stats span { color: var(--text-3); font-size: 14px; }
+
+  /* section head with a short kicker */
+  .kicker { display: block; color: var(--accent-hi); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--s1); }
+
+  /* test modes: three dial positions */
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .mode { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: var(--s3); }
+  .mode code { font-size: 13px; }
+  .mode h3 { font-size: 1.05rem; font-weight: 600; margin: var(--s2) 0 6px; }
+  .mode p { margin: 0; color: var(--text-2); font-size: 15px; }
+  .mode .dots { display: flex; gap: 6px; margin-top: var(--s2); }
+  .mode .dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+  .mode .dots i.on { background: var(--accent); }
+  .mode .dots i.big { background: var(--text); }
+  .mode small { display: block; color: var(--text-3); font-size: 12.5px; margin-top: 6px; }
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-top: var(--s3); }
+  .perk { border-top: 2px solid var(--accent); padding-top: var(--s2); }
+  .perk b { display: block; font-weight: 500; margin-bottom: 4px; }
+  .perk span { color: var(--text-2); font-size: 14.5px; }
+
+  /* review scaled to risk */
+  h3.sub { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; margin: var(--s5) 0 var(--s1); }
+  .ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: var(--s4); }
+  .ladder > div { padding: var(--s3); border-left: 1px solid var(--line); }
+  .ladder > div:first-child { border-left: 0; }
+  .ladder .lvl { color: var(--text-3); font-size: 13px; }
+  .ladder h3 { font-size: 1.05rem; font-weight: 600; margin: 4px 0 var(--s2); }
+  .ladder .who { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font: 12.5px/1 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--text-2); background: var(--bg); }
+
+  /* skills that ship */
+  .kit { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .kit h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 4px; }
+  .kit p { margin: 0 0 var(--s2); color: var(--text-3); font-size: 14px; }
+  .kit .who { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kit .tag:hover { border-color: var(--accent); color: var(--text); }
+  .agents { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .agents > span { color: var(--text-2); font-size: 14.5px; margin-right: var(--s1); }
+  .tag.a { color: var(--accent-hi); border-color: #2A789066; }
+
+  .aside { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-2); font-size: 15px; margin: var(--s3) 0 0; }
+
+  /* extension: ticked list beside a mock Desk view (example data) */
+  .ticks { list-style: none; margin: 0; padding: 0; }
+  .ticks li { position: relative; padding: 10px 0 10px 30px; color: var(--text-2); font-size: 15.5px; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 12px; height: 7px; border: solid var(--accent-hi); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .ticks b { color: var(--text); font-weight: 500; }
+  .ticks em { color: var(--text); font-style: normal; }
+  .vsc { background: #11151B; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 13px;
+    box-shadow: 0 30px 70px -30px #000, 0 0 60px -20px #2A789044; }
+  .vsc-top { display: flex; gap: 6px; align-items: center; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .vsc-top b { width: 10px; height: 10px; border-radius: 50%; background: #2B333D; }
+  .vsc-top span { margin-left: 8px; color: var(--text-3); font-size: 11px; letter-spacing: 0.1em; font-weight: 600; }
+  .vsc-body { padding: 14px 16px; }
+  .vsc .ok { color: #5BBF8A; } .vsc .wait { color: #D9A55B; } .vsc .dim { color: var(--text-3); }
+  .vsc-trunk { color: var(--text-2); display: flex; gap: 8px; align-items: center; }
+  .vsc-need { margin: 10px 0 4px; padding: 8px 10px; border-radius: 6px; background: #D9A55B14; color: var(--text); }
+  .vsc-h { margin: 14px 0 6px; color: var(--text-3); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+  .vsc-dec { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+  .vsc-dec p { margin: 0 0 8px; color: var(--text); }
+  .vbtn { display: inline-block; padding: 5px 10px; border-radius: 5px; border: 1px solid var(--line); color: var(--text-2); margin: 0 6px 4px 0; font-size: 12.5px; }
+  .vbtn.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .vsc-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; color: var(--text-2); border-bottom: 1px solid #1C232C; }
+  .vsc-row.sub { padding-left: 16px; }
+  .pill { font: 11.5px/1 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; padding: 4px 7px; border-radius: 99px; background: #1E2B26; }
+  .vsc-status { background: var(--accent); color: #fff; font-size: 12px; padding: 4px 12px; }
+
+  /* closing call to action */
+  .cta { text-align: center; background: radial-gradient(ellipse 60% 120% at 50% 0%, #173F5966, transparent 70%); }
+  .cta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 22ch; margin: 0 auto var(--s2); text-wrap: balance; }
+  .cta p { color: var(--text-2); margin: 0 auto var(--s4); max-width: 50ch; }
+  .cta .actions { justify-content: center; }
+
   dl.features.three { grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
   dl.features dt::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }
 
@@ -138,6 +217,9 @@
     .js .reveal.in { opacity: 1; transform: none; }
     .js .terms .reveal:nth-child(2) { transition-delay: 120ms; } .js .terms .reveal:nth-child(3) { transition-delay: 240ms; }
     .js .spend .reveal:nth-child(2) { transition-delay: 120ms; } .js .spend .reveal:nth-child(3) { transition-delay: 240ms; }
+    .js .modes .reveal:nth-child(2), .js .kit .reveal:nth-child(2), .js .ladder .reveal:nth-child(2) { transition-delay: 120ms; }
+    .js .modes .reveal:nth-child(3), .js .kit .reveal:nth-child(3), .js .ladder .reveal:nth-child(3) { transition-delay: 240ms; }
+    .js .kit .reveal:nth-child(4) { transition-delay: 360ms; }
   }
   @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 
@@ -147,7 +229,13 @@
 
   @media (max-width: 760px) {
     .hero { padding: var(--s5) 0 var(--s4); }
-    .flow, dl.features, dl.features.three, .terms, .spend { grid-template-columns: 1fr; gap: var(--s4); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats div { border-left: 0; border-top: 1px solid var(--line); }
+    .stats div:nth-child(-n+2) { border-top: 0; } .stats div:nth-child(even) { border-left: 1px solid var(--line); }
+    .stats div:last-child { grid-column: 1 / -1; border-left: 0; }
+    .perks, .kit { grid-template-columns: 1fr 1fr; }
+    .ladder { grid-template-columns: 1fr; } .ladder > div { border-left: 0; border-top: 1px solid var(--line); } .ladder > div:first-child { border-top: 0; }
+    .flow, dl.features, dl.features.three, .terms, .spend, .modes { grid-template-columns: 1fr; gap: var(--s4); }
     .film { margin-top: var(--s4); border-radius: 10px; }
     nav a:not(:last-child) { display: none; }
   }
@@ -163,7 +251,7 @@
       </svg>
       agentheos
     </a>
-    <nav><a href="#how">How it works</a><a href="#tokens">Tokens</a><a href="https://github.com/agentheos">GitHub</a></nav>
+    <nav><a href="#workflow">Workflow</a><a href="#testing">Testing</a><a href="#tokens">Tokens</a><a href="#extension">Extension</a><a href="#skills">Skills</a><a href="https://github.com/agentheos">GitHub</a></nav>
   </div>
 </header>
 
@@ -183,37 +271,94 @@
       <video src="/brag.mp4" poster="/brag.jpg" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
              aria-label="20-second demo: three agents work in their own worktrees, the board shows their claims and verdicts, and the merge gate lands the ready branches"></video>
     </div>
+    <div class="stats">
+      <div><b>26</b><span>skills shipped</span></div>
+      <div><b>13</b><span>agents</span></div>
+      <div><b>7</b><span>review lenses</span></div>
+      <div><b>2</b><span>harnesses, one setup</span></div>
+      <div><b>0</b><span>CLI dependencies</span></div>
+    </div>
   </div></div>
 
-  <section>
+  <section id="workflow">
     <div class="wrap">
-      <h2>Three commands, one calm day</h2>
-      <p class="intro">Start work in a worktree, read the one board, let the gate merge what is ready. Repos, branches and shas below are examples.</p>
+      <span class="kicker">Workflow</span>
+      <h2>Agents drive the CLI. You make the calls.</h2>
+      <p class="intro">You don't type these. The lead, the reviewers and the desk session run <code>agtos</code> themselves, and you watch the board fill in. Repos and shas below are examples.</p>
       <div class="terms">
         <div class="term reveal">
-          <div class="bar"><b></b><b></b><b></b><span>~/desk</span></div>
+          <div class="bar"><b></b><b></b><b></b><span>lead · agent 1</span></div>
 <pre><span class="p">$</span> <span class="c">agtos wt new login-fix --repo app</span>
 <span class="dim">worktree ../worktrees/app-login-fix</span>
 <span class="dim">branch   agent/login-fix</span>
 board: claim login-fix posted</pre>
-          <p><strong>Claim and branch.</strong> Every change gets its own worktree. Your checkout stays untouched.</p>
+          <p><strong>The lead claims.</strong> Its own worktree and branch. Your checkout stays untouched.</p>
         </div>
         <div class="term reveal">
-          <div class="bar"><b></b><b></b><b></b><span>~/desk</span></div>
-<pre><span class="p">$</span> <span class="c">agtos status</span>
-login-fix   <span class="ok">CI ✓  MERGE @4f2a9c1</span>
-rate-limit  <span class="ok">CI ✓  MERGE @b71e03d</span>
-docs-sync   <span class="wait">CI running</span></pre>
-          <p><strong>One board.</strong> Claims, CI, verdicts and the owner's open decisions, on one screen every session reads.</p>
+          <div class="bar"><b></b><b></b><b></b><span>lead → reviewer</span></div>
+<pre><span class="p">$</span> <span class="c">agtos wt finish login-fix</span>
+<span class="dim">pushed agent/login-fix</span>
+check 4f2a9c1 <span class="ok">passed (full)</span>
+board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
+          <p><strong>A fresh reviewer judges.</strong> Its verdict is pinned to that exact commit.</p>
         </div>
         <div class="term reveal">
-          <div class="bar"><b></b><b></b><b></b><span>~/desk</span></div>
+          <div class="bar"><b></b><b></b><b></b><span>desk session</span></div>
 <pre><span class="p">$</span> <span class="c">agtos wt merge --ready</span>
 <span class="ok">✓ login-fix   fast-forward</span>
 <span class="ok">✓ rate-limit  fast-forward</span>
 <span class="dim">· docs-sync   held: no verdict</span></pre>
-          <p><strong>The gate.</strong> Green CI plus a review verdict pinned to the head commit. Nothing else lands.</p>
+          <p><strong>The gate lands the wave.</strong> Green CI plus a verdict. Nothing else merges.</p>
         </div>
+      </div>
+      <p class="aside reveal"><span class="tag a">agtos stream</span> Hand a whole todo to a headless session with a budget: it claims, builds, reviews and merges on its own.</p>
+    </div>
+  </section>
+
+  <section id="testing">
+    <div class="wrap">
+      <span class="kicker">Testing</span>
+      <h2>Tests sized to the change</h2>
+      <p class="intro">Pick how much each repo checks and when. Fast loops while agents build, the full suite where it counts.</p>
+      <div class="modes">
+        <div class="mode reveal">
+          <code>finishCheck: "full"</code>
+          <h3>Every branch, full suite</h3>
+          <p>The safe default. Each branch runs the whole check before it pushes.</p>
+          <div class="dots"><i class="big"></i><i class="big"></i><i class="big"></i></div>
+          <small>full · full · full</small>
+        </div>
+        <div class="mode reveal">
+          <code>finishCheck: "first-full"</code>
+          <h3>Full once, then quick</h3>
+          <p>One full pass per branch, then the fast <code>quickCheck</code> for each fix after it.</p>
+          <div class="dots"><i class="big"></i><i class="on"></i><i class="on"></i></div>
+          <small>full · quick · quick</small>
+        </div>
+        <div class="mode reveal">
+          <code>wholeCheck: "batch"</code>
+          <h3>One whole run per wave</h3>
+          <p>Your check picks what each branch runs. The full suite runs once on the stacked tip before merge.</p>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="big"></i></div>
+          <small>quick · quick · whole on the stack</small>
+        </div>
+      </div>
+      <div class="perks">
+        <div class="perk reveal"><b>Check slots</b><span>Checks queue for a machine-wide slot, so ten agents don't run ten suites at once.</span></div>
+        <div class="perk reveal"><b>No re-runs for rebases</b><span>A clean rebase keeps its pass and its verdict. Nothing is checked twice.</span></div>
+        <div class="perk reveal"><b>Proven claims</b><span>Each todo states <code>accept:</code> commands. A validator runs them on base and head.</span></div>
+        <div class="perk reveal"><b>Test-first features</b><span>The failing test is committed first, so the code is shown to turn it green.</span></div>
+      </div>
+
+      <h3 class="sub">Review that scales with risk</h3>
+      <p class="intro" style="margin-bottom:0"><code>agtos lenses</code> reads the diff and picks the reviewers. Small changes stay cheap; risky ones get more eyes.</p>
+      <div class="ladder">
+        <div class="reveal"><span class="lvl">Docs or a small diff</span><h3>Light review</h3>
+          <div class="who"><span class="tag">reviewer · sonnet</span></div></div>
+        <div class="reveal"><span class="lvl">A normal change</span><h3>Full review + matched lenses</h3>
+          <div class="who"><span class="tag">reviewer · opus</span><span class="tag">validator</span><span class="tag">testing</span><span class="tag">ui</span></div></div>
+        <div class="reveal"><span class="lvl">Big, critical or security</span><h3>A reviewer per lens</h3>
+          <div class="who"><span class="tag">reviewer · opus</span><span class="tag">security</span><span class="tag">typescript</span><span class="tag">structure</span></div></div>
       </div>
     </div>
   </section>
@@ -244,6 +389,7 @@ docs-sync   <span class="wait">CI running</span></pre>
 
   <section id="tokens">
     <div class="wrap">
+      <span class="kicker">Tokens</span>
       <h2>Spend tokens where they count</h2>
       <p class="intro">Many agents can burn a plan fast. Agentheos picks the model for each job, keeps every context lean and keeps the cache warm, and shows you the meters while it works.</p>
       <div class="meter" aria-label="Example status line">
@@ -260,8 +406,8 @@ docs-sync   <span class="wait">CI running</span></pre>
             <span>Pre-merge review</span><span class="m"><span class="tier opus">opus</span> high</span>
           </div>
           <ul>
-            <li><b>Escalate, don't retry.</b> Fail twice and the task re-runs one model tier or one effort level up, with the failure in the brief.</li>
-            <li><b>Your settings win.</b> Override any row, or set a floor no task may go below.</li>
+            <li><b>Escalate, don't retry.</b> Fail twice and it re-runs one tier up, with the failure in the brief.</li>
+            <li><b>Your settings win.</b> Override any row, or set a floor.</li>
             <li><b>On the record.</b> Every verdict names who gave it: <code>MERGE @sha by opus/high</code>.</li>
           </ul>
         </div>
@@ -269,9 +415,10 @@ docs-sync   <span class="wait">CI running</span></pre>
           <h3>Context that stays lean</h3>
           <p>Each subagent gets a brief, not your whole conversation, and long sessions are trimmed with care.</p>
           <ul>
-            <li><b>Smart compaction.</b> Before a summary, re-readable tool output over 1500 characters is cut to its first 400. Your conversation stays word for word, and the summary runs only if that saves under 30%.</li>
-            <li><b>Context meter.</b> Green, orange from 60%, red from 80%, with a nudge to hand off or <code>/compact</code> before it fills.</li>
-            <li><b>Secrets stay out.</b> Keys, emails and public IPs become stable placeholders before they reach the model.</li>
+            <li><b>Token filter.</b> Long passing test runs, greps, diffs and logs are shortened before the model reads them. Failures stay raw.</li>
+            <li><b>Smart compaction.</b> Old tool output is trimmed first; your conversation stays word for word.</li>
+            <li><b>Context meter.</b> Orange from 60%, red from 80%, with a nudge to hand off before it fills.</li>
+            <li><b>Secrets stay out.</b> Keys, emails and public IPs become placeholders before the model sees them.</li>
           </ul>
         </div>
         <div class="card reveal">
@@ -289,25 +436,80 @@ docs-sync   <span class="wait">CI running</span></pre>
     </div>
   </section>
 
-  <section>
+  <section id="extension">
+    <div class="wrap flow ext">
+      <div>
+        <span class="kicker">VS Code extension</span>
+        <h2>The whole desk in your sidebar</h2>
+        <p class="intro">One Desk view, live from the board. No AI inside: it reads the desk and records what you choose.</p>
+        <ul class="ticks">
+          <li><b>Decide in one click.</b> Each waiting decision shows its options and why. Press one and it becomes a ruling.</li>
+          <li><b>Watch every agent.</b> A live tree per session: type, model and effort, running or done, tokens.</li>
+          <li><b>See the checks run.</b> Held check slots with the step, test counts and the first failure.</li>
+          <li><b>Tune it without JSON.</b> A settings page for models, pipeline and cache, personal or team.</li>
+          <li><b>Start from nothing.</b> <em>Set Up Desk</em> builds a new desk from the command palette.</li>
+        </ul>
+      </div>
+      <div class="vsc reveal" role="img" aria-label="The Desk view in VS Code with example data: one decision waiting, two branches ready to merge, and the agent tree">
+        <div class="vsc-top"><b></b><b></b><b></b><span>DESK</span></div>
+        <div class="vsc-body">
+          <div class="vsc-trunk"><span class="ok">●</span> app <span class="ok">●</span> api <span class="ok">●</span> notes <span class="dim">develop CI</span></div>
+          <div class="vsc-need">▲ Needs you: <span class="wait">1 decision waiting</span></div>
+          <div class="vsc-h">Decisions</div>
+          <div class="vsc-dec">
+            <p>Ship the rate limiter on by default?</p>
+            <span class="vbtn pri">On, 100 req/min</span><span class="vbtn">Off until next release</span>
+          </div>
+          <div class="vsc-h">Branches · Ready to merge</div>
+          <div class="vsc-row">login-fix <span class="pill ok">MERGE @4f2a9c1</span></div>
+          <div class="vsc-row">rate-limit <span class="pill ok">MERGE @b71e03d</span></div>
+          <div class="vsc-h">Agents</div>
+          <div class="vsc-row"><span>lead · login-fix</span><span class="dim">sonnet/medium</span></div>
+          <div class="vsc-row sub"><span>reviewer</span><span class="dim">opus/high · running</span></div>
+          <div class="vsc-row sub"><span>validator</span><span class="dim">sonnet/medium · done</span></div>
+        </div>
+        <div class="vsc-status">◆ 1 · Desk</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
     <div class="wrap">
-      <h2>Built for one owner and many agents</h2>
-      <p class="intro">You stay in charge of the decisions. The agents do the rest in parallel.</p>
-      <dl class="features three">
-        <div class="reveal"><dt>Claim board</dt><dd>Who holds which worktree, CI results and review verdicts, read by every session at start.</dd></div>
-        <div class="reveal"><dt>Merge gate</dt><dd>Nothing lands without green CI and a review verdict pinned to the exact commit.</dd></div>
-        <div class="reveal"><dt>Parallel leads</dt><dd>Several todos run at once, each through implement, review and merge, each in its own worktree.</dd></div>
-        <div class="reveal"><dt>Owner decisions</dt><dd>Choices only you can make wait with their options and a reason. Each answer becomes a ruling every session reads.</dd></div>
-        <div class="reveal"><dt>One setup, two harnesses</dt><dd>The same skills, agents and session context for Claude Code and GitHub Copilot, from one source.</dd></div>
-        <div class="reveal"><dt>Team channel</dt><dd>Sessions on different machines post claims, merges and questions to one shared feed.</dd></div>
-      </dl>
+      <span class="kicker">Ships with</span>
+      <h2>Skills for every part of the day</h2>
+      <p class="intro">Installed once, shared by Claude Code and GitHub Copilot. Your repo's own skills load beside them.</p>
+      <div class="kit">
+        <div class="reveal"><h3>Plan</h3><p>Start the day, shape the work.</p>
+          <div class="who"><span class="tag">kickoff</span><span class="tag">planner</span><span class="tag">product-owner</span><span class="tag">grill</span><span class="tag">decide</span></div></div>
+        <div class="reveal"><h3>Build</h3><p>Delegate and write the change.</p>
+          <div class="who"><span class="tag">orchestrate</span><span class="tag">fix</span><span class="tag">refactor</span><span class="tag">frontend-craft</span><span class="tag">stack-lens</span><span class="tag">ponytail</span></div></div>
+        <div class="reveal"><h3>Prove</h3><p>Review it and prove it works.</p>
+          <div class="who"><span class="tag">validate</span><span class="tag">ponytail-review</span><span class="tag">structure-rubric</span><span class="tag">post-review</span><span class="tag">ponytail-audit</span></div></div>
+        <div class="reveal"><h3>Run</h3><p>Watch the desk, close the day.</p>
+          <div class="who"><span class="tag">monitor</span><span class="tag">handoff</span><span class="tag">walkthrough</span><span class="tag">retro</span><span class="tag">untangle</span></div></div>
+      </div>
+      <div class="agents reveal"><span>13 agents, each with one job:</span>
+        <span class="tag a">lead</span><span class="tag a">implementer</span><span class="tag a">frontend</span><span class="tag a">reviewer</span><span class="tag a">lens-reviewer</span><span class="tag a">structure-reviewer</span><span class="tag a">validator</span><span class="tag a">verifier</span><span class="tag a">proposer</span><span class="tag a">scribe</span><span class="tag a">archiver</span><span class="tag a">ci-triage</span><span class="tag a">pr-reviewer</span>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap cli">
-      <h2>The CLI is <code>agtos</code></h2>
-      <p class="intro" style="margin:0">Node 20 or later, no dependencies. Install steps arrive with the first release.</p>
+    <div class="wrap">
+      <h2>Built for one owner and many agents</h2>
+      <dl class="features three">
+        <div class="reveal"><dt>Owner decisions</dt><dd>Only your calls wait for you, with options and a reason. Each answer becomes a ruling.</dd></div>
+        <div class="reveal"><dt>Two harnesses, one source</dt><dd>Same skills, agents and context for Claude Code and GitHub Copilot.</dd></div>
+        <div class="reveal"><dt>Team channel</dt><dd>Sessions on other machines share claims, merges and questions in one feed.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Run more agents. Merge with confidence.</h2>
+      <p>The CLI is <code>agtos</code>: Node 20 or later, no dependencies. The first release is close. Follow along to hear when it lands.</p>
+      <div class="actions"><a class="btn" href="https://github.com/agentheos">Follow on GitHub</a></div>
     </div>
   </section>
 </main>

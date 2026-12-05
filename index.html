@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentheos: coordinate parallel AI coding agents</title>
+<meta name="description" content="Run many Claude Code and GitHub Copilot sessions over many repos without them stepping on each other. The CLI is agtos.">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentheos.dev/">
+<meta property="og:title" content="Agentheos">
+<meta property="og:description" content="Coordinate parallel AI coding agents across repos and machines.">
+<meta property="og:image" content="https://agentheos.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  :root {
+    /* tokens: 8px base, one accent, three text tiers tinted from the surface */
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 112px;
+    --bg: #0F1115; --surface: #151A21; --line: #232B35;
+    --text: #F7F7F5; --text-2: #A9B4BF; --text-3: #6B7785;
+    --accent: #2A7890; --accent-hi: #3B97B2; --brand: #173F59;
+    --f: "Inter", "Avenir Next", Arial, sans-serif;
+  }
+  @supports (font-variation-settings: normal) { :root { --f: "InterVariable", "Inter", "Avenir Next", Arial, sans-serif; } }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color-scheme: dark; }
+  body { margin: 0; font-family: var(--f); color: var(--text); font-size: 17px; line-height: 1.6;
+         -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: var(--accent); color: var(--text); }
+  a { color: var(--text); text-underline-offset: 0.2em; text-decoration-color: var(--accent); }
+  a:hover { text-decoration-color: var(--accent-hi); }
+  :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--s3); }
+
+  header { padding: var(--s3) 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; letter-spacing: 0.02em; font-size: 20px; }
+  .logo svg { width: 44px; height: auto; }
+  nav a { color: var(--text-2); text-decoration: none; font-size: 15px; margin-left: var(--s3); }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: var(--s6) 0 var(--s5); }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600;
+       margin: 0 0 var(--s3); max-width: 16ch; text-wrap: balance; }
+  .lede { color: var(--text-2); font-size: 20px; max-width: 58ch; margin: 0 0 var(--s4); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 var(--s3);
+         border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; text-decoration: none;
+         transition: background-color 150ms ease-out; }
+  .btn:hover { background: var(--accent-hi); }
+  .btn svg { width: 20px; height: 20px; }
+  .status { color: var(--text-3); font-size: 15px; }
+  .status b { color: var(--text-2); font-weight: 500; }
+
+  section { padding: var(--s5) 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.75rem; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 var(--s2); }
+  .intro { color: var(--text-2); max-width: 60ch; margin: 0 0 var(--s4); }
+
+  .flow { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s5); align-items: center; }
+  .lanes { width: 100%; height: auto; }
+  .lanes .lane { stroke: var(--accent); stroke-width: 6; fill: none; stroke-linecap: round; }
+  .lanes .trunk { stroke: var(--text); stroke-width: 6; fill: none; stroke-linecap: round; }
+  .lanes text { fill: var(--text-2); font: 500 14px var(--f); }
+  .lanes .gate { fill: var(--bg); stroke: var(--text); stroke-width: 3; }
+  .lanes .draw { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.4s ease-out forwards; }
+  .lanes .draw:nth-of-type(2) { animation-delay: 0.15s; } .lanes .draw:nth-of-type(3) { animation-delay: 0.3s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .lanes .draw { animation: none; stroke-dashoffset: 0; } }
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.steps li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps strong { color: var(--text); font-weight: 500; display: block; }
+
+  dl.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4) var(--s5); margin: 0; }
+  dl.features dt { font-weight: 500; margin-bottom: 6px; }
+  dl.features dd { margin: 0; color: var(--text-2); max-width: 46ch; }
+
+  .cli { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); }
+  code { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: 0.95em;
+         background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+
+  footer { border-top: 1px solid var(--line); padding: var(--s4) 0 var(--s5); color: var(--text-3); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); justify-content: space-between; }
+  footer a { color: var(--text-2); }
+
+  @media (max-width: 760px) {
+    .hero { padding: var(--s5) 0 var(--s4); }
+    .flow, dl.features { grid-template-columns: 1fr; gap: var(--s4); }
+    nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Agentheos home">
+      <svg viewBox="18 18 149 64" aria-hidden="true" fill="#3B97B2">
+        <path d="M18 82 55 18h13L31 82z"/><path d="M39 82 76 18h13L52 82z"/><path d="M60 82 97 18h13L73 82z"/>
+        <path d="M101 18h13l37 64h-14z"/><path d="M112 45h33l7 12h-47z"/><path d="M101 67h57l9 15H92z"/>
+      </svg>
+      agentheos
+    </a>
+    <nav><a href="#how">How it works</a><a href="https://github.com/agentheos">GitHub</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <h1>Coordinate parallel AI coding agents.</h1>
+    <p class="lede">Run many Claude Code and GitHub Copilot sessions across many repos and machines, without them stepping on each other. Every change in its own worktree, every merge behind a gate.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/agentheos">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Follow on GitHub
+      </a>
+      <span class="status"><b>First release coming soon.</b> Watch the org to hear when it lands.</span>
+    </div>
+  </div></div>
+
+  <section id="how">
+    <div class="wrap flow">
+      <div>
+        <h2>How it works</h2>
+        <p class="intro">Each agent takes one todo down its own lane. Lanes only meet at the merge gate.</p>
+        <ol class="steps">
+          <li><strong>Claim a todo</strong>The board records which session holds which worktree, so no two agents touch the same branch.</li>
+          <li><strong>Build in a worktree</strong>Agents implement and run the repo's checks on their own copy.</li>
+          <li><strong>Fresh review</strong>A separate reviewer posts a verdict pinned to the exact commit.</li>
+          <li><strong>Merge gate</strong>Green CI plus that verdict, then a fast-forward merge. Nothing else lands.</li>
+        </ol>
+      </div>
+      <svg class="lanes" viewBox="0 0 480 300" role="img" aria-label="Three agent lanes run in parallel and merge into one branch at the merge gate">
+        <path class="lane draw" d="M20 60 H200 C260 60 270 150 330 150"/>
+        <path class="lane draw" d="M20 150 H330"/>
+        <path class="lane draw" d="M20 240 H200 C260 240 270 150 330 150"/>
+        <path class="trunk" d="M346 150 H460"/>
+        <circle class="gate" cx="338" cy="150" r="12"/>
+        <text x="20" y="40">agent 1</text><text x="20" y="130">agent 2</text><text x="20" y="220">agent 3</text>
+        <text x="300" y="196">merge gate</text><text x="396" y="134">develop</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Built for one owner and many agents</h2>
+      <p class="intro">You stay in charge of the decisions. The agents do the rest in parallel.</p>
+      <dl class="features">
+        <div><dt>Parallel leads</dt><dd>Several todos run at once, each through implement, review and merge, each in its own worktree.</dd></div>
+        <div><dt>Owner decisions</dt><dd>Choices only you can make wait with their options and a reason. Each answer becomes a ruling every session reads.</dd></div>
+        <div><dt>One setup, two harnesses</dt><dd>The same skills, agents and session context for Claude Code and GitHub Copilot, from one source.</dd></div>
+        <div><dt>Team channel</dt><dd>Sessions on different machines post claims, merges and questions to one shared feed.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cli">
+      <h2>The CLI is <code>agtos</code></h2>
+      <p class="intro" style="margin:0">Node 20 or later, no dependencies. Install steps arrive with the first release.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Agentheos</span>
+    <span><a href="https://github.com/agentheos">GitHub</a> · <a href="https://github.com/agentheos/.github/security/policy">Security</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -202,6 +202,33 @@
   .pill { font: 11.5px/1 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; padding: 4px 7px; border-radius: 99px; background: #1E2B26; }
   .vsc-status { background: var(--accent); color: #fff; font-size: 12px; padding: 4px 12px; }
 
+  /* team channel mock (example names) */
+  .feed { background: #11151B; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 70px -30px #000, 0 0 60px -20px #2A789044; }
+  .feed-body { padding: 8px 16px; }
+  .post { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1C232C; font-size: 14px; }
+  .post:last-child { border-bottom: 0; }
+  .post b { font-weight: 500; }
+  .post p { margin: 2px 0 0; color: var(--text-2); font: 13px/1.4 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+  .av { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 Inter, sans-serif; font-style: normal; color: #fff; }
+  .av.a1 { background: #7A5BA8; } .av.a2 { background: #3F7F5F; } .av.a3 { background: var(--accent); }
+  .k { margin-left: 6px; font-size: 11.5px; padding: 2px 7px; border-radius: 99px; background: #1E2733; color: var(--text-2); }
+  .k.ok { background: #1E2B26; color: #5BBF8A; } .k.q { background: #2B2519; color: #D9A55B; }
+  .warn { padding: 10px 16px; border-top: 1px solid var(--line); background: #D9A55B10; color: var(--text-2); font: 12.5px/1.4 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+  .warn .wait { color: #D9A55B; margin-right: 6px; }
+  .lanes-row { margin-bottom: var(--s4); }
+
+  /* spec-driven strip */
+  .spec { margin-top: var(--s5); padding: var(--s4); border: 1px solid var(--line); border-radius: 12px;
+    background: linear-gradient(135deg, #173F5933, transparent 60%); }
+  .spec-head h3.sub { margin-top: 0; }
+  .spec-head p { margin: 0 0 var(--s3); color: var(--text-2); max-width: 60ch; }
+  .phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); counter-reset: ph; }
+  .phases li { position: relative; padding: var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--text-2); font-size: 14.5px; }
+  .phases li span { display: block; font: 600 12px/1 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; color: var(--accent-hi); margin-bottom: 8px; }
+  .phases li span::before { counter-increment: ph; content: counter(ph) " · "; color: var(--text-3); }
+  .phases b { color: var(--text); font-weight: 500; }
+  .spec-foot { margin: var(--s3) 0 0; color: var(--text-3); font-size: 14px; }
+
   /* closing call to action */
   .cta { text-align: center; background: radial-gradient(ellipse 60% 120% at 50% 0%, #173F5966, transparent 70%); }
   .cta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 22ch; margin: 0 auto var(--s2); text-wrap: balance; }
@@ -233,7 +260,8 @@
     .stats div { border-left: 0; border-top: 1px solid var(--line); }
     .stats div:nth-child(-n+2) { border-top: 0; } .stats div:nth-child(even) { border-left: 1px solid var(--line); }
     .stats div:last-child { grid-column: 1 / -1; border-left: 0; }
-    .perks, .kit { grid-template-columns: 1fr 1fr; }
+    .perks, .kit, .phases { grid-template-columns: 1fr 1fr; }
+    .spec { padding: var(--s3); }
     .ladder { grid-template-columns: 1fr; } .ladder > div { border-left: 0; border-top: 1px solid var(--line); } .ladder > div:first-child { border-top: 0; }
     .flow, dl.features, dl.features.three, .terms, .spend, .modes { grid-template-columns: 1fr; gap: var(--s4); }
     .film { margin-top: var(--s4); border-radius: 10px; }
@@ -251,7 +279,7 @@
       </svg>
       agentheos
     </a>
-    <nav><a href="#workflow">Workflow</a><a href="#testing">Testing</a><a href="#tokens">Tokens</a><a href="#extension">Extension</a><a href="#skills">Skills</a><a href="https://github.com/agentheos">GitHub</a></nav>
+    <nav><a href="#workflow">Workflow</a><a href="#team">Teams</a><a href="#testing">Testing</a><a href="#tokens">Tokens</a><a href="#extension">Extension</a><a href="#skills">Skills</a><a href="https://github.com/agentheos">GitHub</a></nav>
   </div>
 </header>
 
@@ -284,7 +312,25 @@
     <div class="wrap">
       <span class="kicker">Workflow</span>
       <h2>Agents drive the CLI. You make the calls.</h2>
-      <p class="intro">You don't type these. The lead, the reviewers and the desk session run <code>agtos</code> themselves, and you watch the board fill in. Repos and shas below are examples.</p>
+      <p class="intro">Each agent takes one todo down its own lane. Lanes only meet at the merge gate.</p>
+      <div class="flow lanes-row">
+        <ol class="steps">
+          <li><strong>Claim</strong>The board records who holds which worktree.</li>
+          <li><strong>Build</strong>Each agent works and checks on its own copy.</li>
+          <li><strong>Review</strong>A fresh reviewer pins a verdict to the commit.</li>
+          <li><strong>Merge</strong>Green CI plus that verdict. Nothing else lands.</li>
+        </ol>
+        <svg class="lanes" viewBox="0 0 480 300" role="img" aria-label="Three agent lanes run in parallel and merge into one branch at the merge gate">
+          <path class="lane draw" d="M20 60 H200 C260 60 270 150 330 150"/>
+          <path class="lane draw" d="M20 150 H330"/>
+          <path class="lane draw" d="M20 240 H200 C260 240 270 150 330 150"/>
+          <path class="trunk" d="M346 150 H460"/>
+          <circle class="gate" cx="338" cy="150" r="12"/>
+          <text x="20" y="40">agent 1</text><text x="20" y="130">agent 2</text><text x="20" y="220">agent 3</text>
+          <text x="300" y="196">merge gate</text><text x="396" y="134">develop</text>
+        </svg>
+      </div>
+      <p class="intro">You don't type the commands. The lead, the reviewers and the desk session run <code>agtos</code> themselves. Repos and shas below are examples.</p>
       <div class="terms">
         <div class="term reveal">
           <div class="bar"><b></b><b></b><b></b><span>lead · agent 1</span></div>
@@ -312,6 +358,48 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
         </div>
       </div>
       <p class="aside reveal"><span class="tag a">agtos stream</span> Hand a whole todo to a headless session with a budget: it claims, builds, reviews and merges on its own.</p>
+
+      <div class="spec reveal">
+        <div class="spec-head">
+          <h3 class="sub">Spec-driven? It follows your process.</h3>
+          <p>A repo with an <code>openspec/</code> folder gets the OpenSpec phases automatically. Any other spec workflow is four lines of config.</p>
+        </div>
+        <ol class="phases">
+          <li><span>propose</span><b>Proposer</b> writes the change in its own worktree. No code.</li>
+          <li><span>apply</span><b>Implementer</b> works <code>tasks.md</code> top to bottom.</li>
+          <li><span>close out</span><b>Archiver</b> archives the change inside its branch, before merge.</li>
+          <li><span>check</span><b>Agents</b> run your spec check, e.g. <code>openspec validate --strict</code>.</li>
+        </ol>
+        <p class="spec-foot">With <code>carryPaths</code> set, an archive commit after the review re-runs the check and keeps the verdict. No second review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap flow ext">
+      <div>
+        <span class="kicker">Teams</span>
+        <h2>Many developers, one repo, no surprises</h2>
+        <p class="intro">Every desk on the team posts to one shared channel. Your agents see what your teammates' agents hold before they start.</p>
+        <ul class="ticks">
+          <li><b>Warned before you collide.</b> <code>wt new</code>, <code>wt merge</code> and <code>agtos overlap</code> flag a teammate's live claim on the same files.</li>
+          <li><b>Agents keep the feed.</b> Claims, merges, rebases and blockers are posted as short notes. Nobody writes status updates.</li>
+          <li><b>Ask across desks.</b> A question to the team lands in the same feed every session reads.</li>
+          <li><b>Teammate PRs on your board.</b> Review one in its own worktree with <code>wt new --pr</code>.</li>
+          <li><b>Set up once per repo.</b> Commit <code>.agent-desk/comms.json</code>; each person runs <code>agtos comms adopt</code> and signs in with your identity provider. No shared tokens.</li>
+        </ul>
+      </div>
+      <div class="feed reveal" aria-label="Example team channel (names and files are examples)">
+        <div class="vsc-top"><b></b><b></b><b></b><span># team</span></div>
+        <div class="feed-body">
+          <div class="post"><i class="av a1">A</i><div><b>alice</b> <span class="k">claim</span><p>checkout-tax · app/src/cart/tax.ts</p></div></div>
+          <div class="post"><i class="av a2">B</i><div><b>ben</b> <span class="k ok">merged</span><p>login-fix → develop @4f2a9c1</p></div></div>
+          <div class="post"><i class="av a2">B</i><div><b>ben</b> <span class="k">rebase</span><p>docs-sync onto 4f2a9c1, verdict carried</p></div></div>
+          <div class="post"><i class="av a3">Y</i><div><b>you · agent 2</b> <span class="k">claim</span><p>cart-promo · app/src/cart/promo.ts</p></div></div>
+          <div class="post"><i class="av a1">A</i><div><b>alice</b> <span class="k q">question</span><p>Anyone else touching cart totals this week?</p></div></div>
+        </div>
+        <div class="warn"><span class="wait">overlap</span> cart-promo + checkout-tax (alice, comms): app/src/cart/tax.ts</div>
+      </div>
     </div>
   </section>
 
@@ -363,29 +451,6 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap flow">
-      <div>
-        <h2>How it works</h2>
-        <p class="intro">Each agent takes one todo down its own lane. Lanes only meet at the merge gate.</p>
-        <ol class="steps">
-          <li><strong>Claim a todo</strong>The board records which session holds which worktree, so no two agents touch the same branch.</li>
-          <li><strong>Build in a worktree</strong>Agents implement and run the repo's checks on their own copy.</li>
-          <li><strong>Fresh review</strong>A separate reviewer posts a verdict pinned to the exact commit.</li>
-          <li><strong>Merge gate</strong>Green CI plus that verdict, then a fast-forward merge. Nothing else lands.</li>
-        </ol>
-      </div>
-      <svg class="lanes" viewBox="0 0 480 300" role="img" aria-label="Three agent lanes run in parallel and merge into one branch at the merge gate">
-        <path class="lane draw" d="M20 60 H200 C260 60 270 150 330 150"/>
-        <path class="lane draw" d="M20 150 H330"/>
-        <path class="lane draw" d="M20 240 H200 C260 240 270 150 330 150"/>
-        <path class="trunk" d="M346 150 H460"/>
-        <circle class="gate" cx="338" cy="150" r="12"/>
-        <text x="20" y="40">agent 1</text><text x="20" y="130">agent 2</text><text x="20" y="220">agent 3</text>
-        <text x="300" y="196">merge gate</text><text x="396" y="134">develop</text>
-      </svg>
-    </div>
-  </section>
 
   <section id="tokens">
     <div class="wrap">
@@ -500,7 +565,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
       <dl class="features three">
         <div class="reveal"><dt>Owner decisions</dt><dd>Only your calls wait for you, with options and a reason. Each answer becomes a ruling.</dd></div>
         <div class="reveal"><dt>Two harnesses, one source</dt><dd>Same skills, agents and context for Claude Code and GitHub Copilot.</dd></div>
-        <div class="reveal"><dt>Team channel</dt><dd>Sessions on other machines share claims, merges and questions in one feed.</dd></div>
+        <div class="reveal"><dt>Your rules, every agent</dt><dd>One rules file reaches every session and subagent at start.</dd></div>
       </dl>
     </div>
   </section>

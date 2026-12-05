@@ -82,13 +82,53 @@
   code { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: 0.95em;
          background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
 
+  /* hero backdrop: the video's diagonal stripes, drifting slowly */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10%; z-index: -1; opacity: 0.55;
+    background: repeating-linear-gradient(115deg, transparent 0 120px, #131A22 120px 210px);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    animation: drift 40s linear infinite; }
+  @keyframes drift { to { transform: translateX(-232px); } }
+  .film { margin-top: var(--s5); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface);
+    box-shadow: 0 0 0 1px #0008, 0 30px 80px -20px #2A789055, 0 20px 60px -30px #000; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .eyebrow { display: inline-flex; gap: 10px; align-items: center; color: var(--text-2); font-size: 14px; margin-bottom: var(--s3);
+    border: 1px solid var(--line); border-radius: 99px; padding: 4px 14px 4px 8px; background: #151A21cc; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-hi); box-shadow: 0 0 0 4px #3B97B233; }
+  .accent { color: var(--accent-hi); }
+
+  /* three terminals, one per step of a day */
+  .terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .term { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .term .bar { display: flex; gap: 6px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--text-3); font-size: 13px; }
+  .term .bar b { width: 10px; height: 10px; border-radius: 50%; background: #2B333D; }
+  .term .bar span { margin-left: 6px; }
+  .term pre { margin: 0; padding: var(--s2); font: 13.5px/1.7 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; color: var(--text-2);
+    white-space: pre; overflow-x: auto; flex: 1; }
+  .term pre .p { color: var(--accent-hi); } .term pre .c { color: var(--text); }
+  .term pre .ok { color: #5BBF8A; } .term pre .wait { color: #D9A55B; } .term pre .dim { color: var(--text-3); }
+  .term p { margin: 0; padding: var(--s2); border-top: 1px solid var(--line); color: var(--text-2); font-size: 15px; }
+  .term p strong { color: var(--text); font-weight: 500; }
+
+  dl.features.three { grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  dl.features dt::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }
+
+  /* reveal on scroll, only when JS runs and motion is welcome */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms ease-out, transform 600ms cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .terms .reveal:nth-child(2) { transition-delay: 120ms; } .js .terms .reveal:nth-child(3) { transition-delay: 240ms; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+
   footer { border-top: 1px solid var(--line); padding: var(--s4) 0 var(--s5); color: var(--text-3); font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); justify-content: space-between; }
   footer a { color: var(--text-2); }
 
   @media (max-width: 760px) {
     .hero { padding: var(--s5) 0 var(--s4); }
-    .flow, dl.features { grid-template-columns: 1fr; gap: var(--s4); }
+    .flow, dl.features, dl.features.three, .terms { grid-template-columns: 1fr; gap: var(--s4); }
+    .film { margin-top: var(--s4); border-radius: 10px; }
     nav a:not(:last-child) { display: none; }
   }
 </style>
@@ -109,7 +149,8 @@
 
 <main>
   <div class="hero"><div class="wrap">
-    <h1>Coordinate parallel AI coding agents.</h1>
+    <span class="eyebrow"><i></i>For Claude Code and GitHub Copilot</span>
+    <h1>Coordinate parallel AI coding agents<span class="accent">.</span></h1>
     <p class="lede">Run many Claude Code and GitHub Copilot sessions across many repos and machines, without them stepping on each other. Every change in its own worktree, every merge behind a gate.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/agentheos">
@@ -118,7 +159,44 @@
       </a>
       <span class="status"><b>First release coming soon.</b> Watch the org to hear when it lands.</span>
     </div>
+    <div class="film">
+      <video src="/brag.mp4" poster="/brag.jpg" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+             aria-label="20-second demo: three agents work in their own worktrees, the board shows their claims and verdicts, and the merge gate lands the ready branches"></video>
+    </div>
   </div></div>
+
+  <section>
+    <div class="wrap">
+      <h2>Three commands, one calm day</h2>
+      <p class="intro">Start work in a worktree, read the one board, let the gate merge what is ready. Repos, branches and shas below are examples.</p>
+      <div class="terms">
+        <div class="term reveal">
+          <div class="bar"><b></b><b></b><b></b><span>~/desk</span></div>
+<pre><span class="p">$</span> <span class="c">agtos wt new login-fix --repo app</span>
+<span class="dim">worktree ../worktrees/app-login-fix</span>
+<span class="dim">branch   agent/login-fix</span>
+board: claim login-fix posted</pre>
+          <p><strong>Claim and branch.</strong> Every change gets its own worktree. Your checkout stays untouched.</p>
+        </div>
+        <div class="term reveal">
+          <div class="bar"><b></b><b></b><b></b><span>~/desk</span></div>
+<pre><span class="p">$</span> <span class="c">agtos status</span>
+login-fix   <span class="ok">CI ✓  MERGE @4f2a9c1</span>
+rate-limit  <span class="ok">CI ✓  MERGE @b71e03d</span>
+docs-sync   <span class="wait">CI running</span></pre>
+          <p><strong>One board.</strong> Claims, CI, verdicts and the owner's open decisions, on one screen every session reads.</p>
+        </div>
+        <div class="term reveal">
+          <div class="bar"><b></b><b></b><b></b><span>~/desk</span></div>
+<pre><span class="p">$</span> <span class="c">agtos wt merge --ready</span>
+<span class="ok">✓ login-fix   fast-forward</span>
+<span class="ok">✓ rate-limit  fast-forward</span>
+<span class="dim">· docs-sync   held: no verdict</span></pre>
+          <p><strong>The gate.</strong> Green CI plus a review verdict pinned to the head commit. Nothing else lands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="how">
     <div class="wrap flow">
@@ -148,11 +226,13 @@
     <div class="wrap">
       <h2>Built for one owner and many agents</h2>
       <p class="intro">You stay in charge of the decisions. The agents do the rest in parallel.</p>
-      <dl class="features">
-        <div><dt>Parallel leads</dt><dd>Several todos run at once, each through implement, review and merge, each in its own worktree.</dd></div>
-        <div><dt>Owner decisions</dt><dd>Choices only you can make wait with their options and a reason. Each answer becomes a ruling every session reads.</dd></div>
-        <div><dt>One setup, two harnesses</dt><dd>The same skills, agents and session context for Claude Code and GitHub Copilot, from one source.</dd></div>
-        <div><dt>Team channel</dt><dd>Sessions on different machines post claims, merges and questions to one shared feed.</dd></div>
+      <dl class="features three">
+        <div class="reveal"><dt>Claim board</dt><dd>Who holds which worktree, CI results and review verdicts, read by every session at start.</dd></div>
+        <div class="reveal"><dt>Merge gate</dt><dd>Nothing lands without green CI and a review verdict pinned to the exact commit.</dd></div>
+        <div class="reveal"><dt>Parallel leads</dt><dd>Several todos run at once, each through implement, review and merge, each in its own worktree.</dd></div>
+        <div class="reveal"><dt>Owner decisions</dt><dd>Choices only you can make wait with their options and a reason. Each answer becomes a ruling every session reads.</dd></div>
+        <div class="reveal"><dt>One setup, two harnesses</dt><dd>The same skills, agents and session context for Claude Code and GitHub Copilot, from one source.</dd></div>
+        <div class="reveal"><dt>Team channel</dt><dd>Sessions on different machines post claims, merges and questions to one shared feed.</dd></div>
       </dl>
     </div>
   </section>
@@ -171,5 +251,12 @@
     <span><a href="https://github.com/agentheos">GitHub</a> · <a href="https://github.com/agentheos/.github/security/policy">Security</a></span>
   </div>
 </footer>
+<script>
+  // reveal on scroll; with reduced motion the video stays on its poster
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.film video'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+</script>
 </body>
 </html>

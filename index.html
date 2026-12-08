@@ -14,12 +14,12 @@
 <meta property="og:description" content="Coordinate parallel AI coding agents across repos and machines.">
 <meta property="og:site_name" content="Agentheos">
 <meta property="og:image" content="https://agentheos.dev/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agentheos: run many AI agents, merge with confidence. A terminal shows agtos wt merge --ready landing two reviewed branches and holding one.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://agentheos.dev/">
 <meta name="twitter:image" content="https://agentheos.dev/social.png">
 <meta name="twitter:image:alt" content="Agentheos: run many AI agents, merge with confidence. A terminal shows agtos wt merge --ready landing two reviewed branches and holding one.">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Inter by Rasmus Andersson, SIL OFL 1.1 (fonts/LICENSE.txt) */
@@ -321,7 +321,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <div class="hero"><div class="wrap">
     <span class="eyebrow"><i></i>For Claude Code and GitHub Copilot</span>
     <h1>Coordinate parallel AI coding agents<span class="accent">.</span></h1>
@@ -429,13 +429,13 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
       <div class="feed reveal" role="figure" aria-label="Example team channel (names and files are examples)">
         <div class="vsc-top"><b></b><b></b><b></b><span># team</span></div>
         <div class="feed-body">
-          <div class="post"><i class="av a1">A</i><div><b>alice</b> <span class="k">claim</span><p>checkout-tax · app/src/cart/tax.ts</p></div></div>
-          <div class="post"><i class="av a2">B</i><div><b>ben</b> <span class="k ok">merged</span><p>login-fix → develop @4f2a9c1</p></div></div>
-          <div class="post"><i class="av a2">B</i><div><b>ben</b> <span class="k">rebase</span><p>docs-sync onto 4f2a9c1, verdict carried</p></div></div>
-          <div class="post"><i class="av a3">Y</i><div><b>you · agent 2</b> <span class="k">claim</span><p>cart-promo · app/src/cart/promo.ts</p></div></div>
-          <div class="post"><i class="av a1">A</i><div><b>alice</b> <span class="k q">question</span><p>Anyone else touching cart totals this week?</p></div></div>
+          <div class="post"><i class="av a1" aria-hidden="true">A</i><div><b>alice</b> <span class="k">claim</span><p>checkout-tax · app/src/cart/tax.ts</p></div></div>
+          <div class="post"><i class="av a2" aria-hidden="true">B</i><div><b>ben</b> <span class="k ok">merged</span><p>login-fix → develop @4f2a9c1</p></div></div>
+          <div class="post"><i class="av a2" aria-hidden="true">B</i><div><b>ben</b> <span class="k">rebase</span><p>docs-sync onto 4f2a9c1, verdict carried</p></div></div>
+          <div class="post"><i class="av a3" aria-hidden="true">Y</i><div><b>you · agent 2</b> <span class="k">claim</span><p>cart-promo · app/src/cart/promo.ts</p></div></div>
+          <div class="post"><i class="av a1" aria-hidden="true">A</i><div><b>alice</b> <span class="k q">question</span><p>Anyone else touching cart totals this week?</p></div></div>
         </div>
-        <div class="warn"><span class="wait">overlap</span> cart-promo + checkout-tax (alice, comms): app/src/cart/tax.ts</div>
+        <div class="warn"><span class="wait">overlap</span> cart-promo + checkout-tax (alice): app/src/cart/tax.ts</div>
       </div>
     </div>
   </section>
@@ -514,8 +514,8 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
         </div>
       </div>
 
-      <div class="meter" role="img" aria-label="Example status line: context 42% full, 5-hour usage at 42%, cache 94% hit, warm auto">
-        <span>ctx <span class="t">▰▰▰▱▱▱▱▱</span> 42%</span><span>5h <span class="t">▰▰▱▱</span> 42%</span><span>cache <span class="g">94% hit</span></span><span>warm auto</span>
+      <div class="meter" role="img" aria-label="Example status line: context 38% full, 5-hour usage 50%, cache 94% hit, cache kept warm automatically">
+        <span>ctx <span class="t">▰▰▰▱▱▱▱▱</span> 38%</span><span>5h <span class="t">▰▰▱▱</span> 50%</span><span>cache <span class="g">94% hit</span></span><span>warm auto</span>
       </div>
       <div class="spend">
         <div class="card reveal">

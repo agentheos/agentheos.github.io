@@ -342,7 +342,7 @@
       <button class="vp" type="button" aria-label="Pause video">❚❚</button>
     </div>
     <div class="stats">
-      <div><b>26</b><span>skills shipped</span></div>
+      <div><b>26</b><span>skills built in</span></div>
       <div><b>13</b><span>agents</span></div>
       <div><b>7</b><span>review lenses</span></div>
       <div><b>2</b><span>harnesses, one setup</span></div>
@@ -391,7 +391,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <p><strong>Review.</strong> A verdict pinned to the commit.</p>
         </div>
         <div class="term reveal">
-          <div class="bar"><b></b><b></b><b></b><span>desk session</span></div>
+          <div class="bar"><b></b><b></b><b></b><span>main session</span></div>
 <pre><span class="p">$</span> <span class="c">agtos wt merge --ready</span>
 <span class="ok">✓ login-fix   fast-forward</span>
 <span class="ok">✓ rate-limit  fast-forward</span>
@@ -421,7 +421,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
       <div>
         <span class="kicker">Teams</span>
         <h2>Many developers, one repo, no surprises</h2>
-        <p class="intro">Every developer's desk shares one channel. Agents see each other's claims before they start.</p>
+        <p class="intro">Every developer on the repo shares one channel. Agents see each other's claims before they start.</p>
         <ul class="ticks">
           <li><b>Warned before you collide.</b> Same file, someone else's claim? You hear first.</li>
           <li><b>Agents keep the feed.</b> Claims, merges and blockers post themselves.</li>
@@ -504,7 +504,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <h3>Agents read the signal, not the noise</h3>
           <p>A small Node hook trims long, passing output before the model reads it: test runs, searches, file reads, git logs. Commands and exit codes never change.</p>
           <ul class="rules">
-            <li>Failing runs stay raw</li><li>Error and warning lines are never cut</li><li>Secrets masked</li><li><code>DESK_FILTER=0</code> shows everything</li>
+            <li>Failing runs stay raw</li><li>Error and warning lines are never cut</li><li>Secrets masked</li><li><code>AGTOS_FILTER=0</code> shows everything</li>
           </ul>
         </div>
         <div class="bars">
@@ -561,7 +561,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
     <div class="wrap flow ext">
       <div>
         <span class="kicker">VS Code extension</span>
-        <h2>The whole desk in your sidebar</h2>
+        <h2>The whole board in your sidebar</h2>
         <p class="intro">One live view of the board. No AI inside.</p>
         <ul class="ticks">
           <li><b>Decide in one click.</b> Options and why, side by side.</li>
@@ -605,7 +605,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <div class="who"><span class="tag">orchestrate</span><span class="tag">fix</span><span class="tag">refactor</span><span class="tag">frontend-craft</span><span class="tag">stack-lens</span><span class="tag">ponytail</span></div></div>
         <div class="reveal"><h3>Prove</h3><p>Review it and prove it works.</p>
           <div class="who"><span class="tag">validate</span><span class="tag">ponytail-review</span><span class="tag">structure-rubric</span><span class="tag">post-review</span><span class="tag">ponytail-audit</span></div></div>
-        <div class="reveal"><h3>Run</h3><p>Watch the desk, close the day.</p>
+        <div class="reveal"><h3>Run</h3><p>Watch the board, close the day.</p>
           <div class="who"><span class="tag">monitor</span><span class="tag">handoff</span><span class="tag">walkthrough</span><span class="tag">retro</span><span class="tag">untangle</span></div></div>
       </div>
       <div class="agents reveal"><span>13 agents, each with one job:</span>
@@ -617,10 +617,11 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
   <section class="cta">
     <div class="wrap">
       <h2>Run more agents. Merge with confidence.</h2>
-      <p><code>agtos</code> needs Node 20 and nothing else. First release soon.</p>
+      <p><code>agtos</code> needs Node 22.20 or later and nothing else. First release soon.</p>
       <div class="qs" role="figure" aria-label="Quick start, available at release">
         <div class="bar"><span>quick start</span><b>at release</b></div>
 <pre><i>$</i> npm install -g agentheos
+<i>$</i> mkdir hq &amp;&amp; cd hq
 <i>$</i> agtos init --repo app=../app --repo api=../api
 <i>$</i> claude <span># then type /kickoff</span></pre>
       </div>

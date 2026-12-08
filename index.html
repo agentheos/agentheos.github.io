@@ -42,6 +42,7 @@
   ::selection { background: var(--accent); color: var(--text); }
   a { color: var(--text); text-underline-offset: 0.2em; text-decoration-color: var(--accent); }
   :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 3px; border-radius: 4px; }
+  main:focus { outline: none; }
   .skip { position: absolute; left: -9999px; top: var(--s2); z-index: 10; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; }
   .skip:focus { left: var(--s2); }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--s3); }
@@ -286,7 +287,7 @@
   @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 
   footer { border-top: 1px solid var(--line); padding: var(--s4) 0 var(--s5); color: var(--text-3); font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); justify-content: space-between; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); justify-content: space-between; align-items: baseline; }
   footer a { color: var(--text-2); display: inline-block; padding: 10px 0; }
 
   /* hover only where there is a pointer, so a tap on iPhone doesn't leave it stuck */
@@ -484,7 +485,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
         </div>
       </div>
       <div class="perks">
-        <div class="perk reveal"><b>Check slots</b><span>Agents queue for checks, not ten suites at once.</span></div>
+        <div class="perk reveal"><b>Check slots</b><span>Agents take turns, so ten suites never run at once.</span></div>
         <div class="perk reveal"><b>No re-runs for rebases</b><span>A clean rebase keeps its pass.</span></div>
         <div class="perk reveal"><b>Proven claims</b><span>Checked on both base and head.</span></div>
         <div class="perk reveal"><b>Test-first</b><span>Red test first, then green.</span></div>

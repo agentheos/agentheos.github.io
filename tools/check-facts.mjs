@@ -48,6 +48,7 @@ const want = [
   [`Node ${facts.node}`, 'Node version'],
   [`${facts.filterEnv}=0`, 'token filter switch'],
   [`npm install -g ${facts.package}`, 'quick start package'],
+  [`−${facts.passingRunSaving}`, 'token filter saving'],
 ];
 for (const [text, what] of want) if (!page.includes(text)) gaps.push(`index.html: ${what} should read "${text}"`);
 for (const m of page.matchAll(/Node (\d+(?:\.\d+)?)/g)) if (m[1] !== facts.node) gaps.push(`index.html: says Node ${m[1]}, source needs ${facts.node}`);

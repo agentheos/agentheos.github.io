@@ -25,7 +25,10 @@ MONO_CANDIDATES = [os.environ.get("MONO_FONT", ""),
                    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
                    "/Library/Fonts/Menlo.ttc", "/System/Library/Fonts/Menlo.ttc",
                    "C:/Windows/Fonts/consola.ttf"]
-MONO = next(p for p in MONO_CANDIDATES if p and os.path.exists(p))
+MONO = next((p for p in MONO_CANDIDATES if p and os.path.exists(p)), None)
+if MONO is None:
+    sys.exit("social-card: no monospace font found. Set MONO_FONT to a .ttf or .ttc path, "
+             "e.g. MONO_FONT=/path/to/DejaVuSansMono.ttf python3 tools/social-card.py")
 
 
 def inter(size, weight):

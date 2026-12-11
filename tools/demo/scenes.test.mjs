@@ -27,6 +27,10 @@ test('every placeholder resolves from facts.json', () => {
   for (const s of full.scenes) assert.doesNotMatch(text(s), /\{\{/, s.id);
 });
 
+test('every line fits the 1680 px window at 30 px mono', () => {
+  for (const s of full.scenes) for (const l of s.lines) assert.ok(l.text.length <= 90, l.text);
+});
+
 test('commands start with the CLI name', () => {
   for (const s of full.scenes)
     for (const l of s.lines.filter(l => l.kind === 'cmd'))

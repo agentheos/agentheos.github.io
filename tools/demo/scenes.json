@@ -16,7 +16,7 @@
     {
       "id": "filter",
       "title": "app · login-fix",
-      "caption": "The token filter hides a passing test run: {{passingRunSaving}} fewer tokens, failures still shown in full.",
+      "caption": "A passing test run shrinks to one line: {{passingRunSaving}} fewer tokens. Failures still show in full.",
       "duration": 6,
       "lines": [
         { "kind": "sh", "text": "npm test" },

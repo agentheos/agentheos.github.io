@@ -1,0 +1,8 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-autoplay": "off",
+    "aria-label-misuse": "off",
+    "prefer-native-element": ["error", { "exclude": ["figure"] }]
+  }
+}

@@ -20,10 +20,10 @@ jobs:
         with:
           node-version: 22
       # .htmlvalidate.json turns off only the rules the pages break by design:
-      # the looping hero video (no-autoplay), aria-label on a role element
-      # (aria-label-misuse), role="figure" on non-figure markup
-      # (prefer-native-element) and one inline style (no-inline-style).
-      - run: npx --yes html-validate "*.html"
+      # the muted looping hero video (no-autoplay), its aria-label
+      # (aria-label-misuse) and role="figure" on non-figure markup
+      # (prefer-native-element, figure only).
+      - run: npx --yes html-validate@11.28.0 "*.html"
       - name: sitemap.xml is well-formed
         run: python3 -c "import xml.dom.minidom as m; m.parse('sitemap.xml')"
 

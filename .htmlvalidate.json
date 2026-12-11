@@ -3,7 +3,6 @@
   "rules": {
     "no-autoplay": "off",
     "aria-label-misuse": "off",
-    "prefer-native-element": "off",
-    "no-inline-style": "off"
+    "prefer-native-element": ["error", { "exclude": ["figure"] }]
   }
 }

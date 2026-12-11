@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# tools/check-facts.mjs needs a checkout of the private source repo, so it is
+# not run here; it stays a local release step.
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # .htmlvalidate.json turns off only the rules the pages break by design:
+      # the looping hero video (no-autoplay), aria-label on a role element
+      # (aria-label-misuse), role="figure" on non-figure markup
+      # (prefer-native-element) and one inline style (no-inline-style).
+      - run: npx --yes html-validate "*.html"
+      - name: sitemap.xml is well-formed
+        run: python3 -c "import xml.dom.minidom as m; m.parse('sitemap.xml')"
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --cache --max-retries 3 --root-dir ${{ github.workspace }} --no-progress '*.html' sitemap.xml
+          fail: true

@@ -8,6 +8,7 @@ assert.equal(ld['@type'], 'SoftwareApplication');
 assert.equal(ld.license, 'https://www.apache.org/licenses/LICENSE-2.0');
 assert.equal(ld.offers.price, '0');
 assert.equal(ld.operatingSystem, 'Windows, macOS, Linux'); // the source CI matrix
+assert.match(ld.softwareRequirements, /^Node \d/); // the form check-facts.mjs reads, so a new Node floor is caught
 const meta = html.match(/<meta name="description" content="([^"]*)"/)[1];
 assert.equal(html.match(/<meta property="og:description" content="([^"]*)"/)[1], meta);
 assert.equal(ld.description, meta);

@@ -32,8 +32,7 @@ jobs:
           fetch-depth: 0
 
       # Tags every "Release ..." commit on main's first-parent line since the last version tag, oldest
-      # first, so the tag and release of a replaced waiting run are made here. No such commit: no tag,
-      # and the Release notes step is skipped.
+      # first, so the tag of a replaced waiting run is made here. No such commit: no tag.
       - name: Tag
         id: tag
         run: |
@@ -77,24 +76,21 @@ jobs:
             tags+=("$tag")
           done
 
-          # a re-run on a head that already has a version tag reuses it, so a missing release is still made
-          if [[ ${#tags[@]} -eq 0 ]]; then
-            existing=$(git tag --points-at HEAD -l 'v*' | head -n 1)
-            if [[ -n "$existing" ]]; then
-              tags=("$existing")
-            fi
-          fi
+          # only the tags made by this run; the Sync step names the last one
           echo "tags=${tags[*]}" >> "$GITHUB_OUTPUT"
 
-      # Oldest first, so --generate-notes compares each release with the one before it.
+      # Makes a release for every version tag on main that has none, oldest first, so --generate-notes
+      # compares each release with the one before it. A tag whose release failed earlier is caught up here.
       - name: Release notes
-        if: steps.tag.outputs.tags != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          TAGS: ${{ steps.tag.outputs.tags }}
         run: |
-          for tag in $TAGS; do
-            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --generate-notes --verify-tag
+          released=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          # tag names come from git, not from untrusted text
+          for tag in $(git tag --merged HEAD -l 'v*' --sort=creatordate); do
+            if ! grep -qxF "$tag" <<< "$released"; then
+              gh release create "$tag" --generate-notes --verify-tag
+            fi
           done
 
       # A second checkout with the deploy key, in its own folder: the first one keeps the token credentials.

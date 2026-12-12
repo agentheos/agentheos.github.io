@@ -6,7 +6,7 @@ Work lands on `develop`. A release is a pull request from `develop` to `main`, a
 
 Before you open the release PR, run `node tools/check-facts.mjs <source checkout>` on your machine (see `tools/README.md`). It needs a checkout of the private source repo, so the workflows do not run it.
 
-Title the release PR `Release vYYYY.MM.DD` or `Release <what it holds>`, with a space after "Release". A title like "Release: ..." is not tagged.
+Title the release PR `Release vYYYY.MM.DD` or `Release <what it holds>`, with a space after "Release". A title that is exactly "Release vYYYY.MM.DD" or "Release vYYYY.MM.DD-N" (optionally followed by the PR number the squash adds) sets the tag. Any other "Release ..." title gets today's date. A title like "Release: ..." is not tagged.
 
 When the squash lands on `main`, `.github/workflows/release.yml` does the rest. Nobody needs to do anything by hand:
 
@@ -14,7 +14,7 @@ When the squash lands on `main`, `.github/workflows/release.yml` does the rest. 
 2. It makes a GitHub release for the tag, with notes GitHub writes from the merged pull requests.
 3. It merges `main` back into `develop`, so the next release PR shows only new work.
 
-GitHub keeps only one release run waiting. If a third push to `main` arrives while one run is active and one is waiting, the waiting run is dropped. The next run therefore tags every untagged release commit on `main` since the last tag, oldest first, and makes their releases.
+GitHub keeps only one release run waiting. If a third push to `main` arrives while one run is active and one is waiting, the waiting run is dropped. The next run therefore tags every untagged release commit on `main` since the last tag, oldest first. The release step also makes a release for any earlier tag that has none, so a release that failed is made on the next run.
 
 ### The one secret
 

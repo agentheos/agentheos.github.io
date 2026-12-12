@@ -4,7 +4,7 @@ WEBVTT
 An agent claims its own worktree, so two sessions never edit the same checkout.
 
 00:00:06.000 --> 00:00:12.000
-A passing test run shrinks to one line: 93% fewer tokens. Failures still show in full.
+Passing runs shrink to their summary: 93% fewer tokens. Failures stay in full.
 
 00:00:12.000 --> 00:00:18.000
 Review lenses read the diff and pick the reviewers it needs.

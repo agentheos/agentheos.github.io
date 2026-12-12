@@ -8,20 +8,20 @@
       "duration": 6,
       "lines": [
         { "kind": "cmd", "text": "{{cli}} wt new login-fix --repo app" },
-        { "kind": "out", "text": "worktree ../worktrees/app-login-fix" },
-        { "kind": "out", "text": "branch agent/login-fix" },
-        { "kind": "ok", "text": "board: claim login-fix posted" }
+        { "kind": "ok", "text": "Ready: ../worktrees/app-login-fix (branch agent/login-fix from origin/main)" }
       ]
     },
     {
       "id": "filter",
       "title": "app · login-fix",
-      "caption": "A passing test run shrinks to one line: {{passingRunSaving}} fewer tokens. Failures still show in full.",
+      "caption": "Passing runs shrink to their summary: {{passingRunSaving}} fewer tokens. Failures stay in full.",
       "duration": 6,
       "lines": [
         { "kind": "sh", "text": "npm test" },
-        { "kind": "dim", "text": "[{{cli}} filter: 70 passing tests hidden; {{filterEnv}}=0 <cmd> for the full output]" },
-        { "kind": "ok", "text": "~1,830 → 120 tokens ({{passingRunSaving}} saved)" }
+        { "kind": "out", "text": "ℹ tests 70" },
+        { "kind": "ok", "text": "ℹ pass 70" },
+        { "kind": "out", "text": "ℹ fail 0" },
+        { "kind": "dim", "text": "[{{cli}} filter: 70 passing tests hidden; {{filterEnv}}=0 npm test for the full output]" }
       ]
     },
     {
@@ -35,7 +35,7 @@
         { "kind": "out", "text": "testing: kind fix" },
         { "kind": "wait", "text": "security: src/auth/session.ts" },
         { "kind": "dim", "text": "big: no (84 lines outside tests)" },
-        { "kind": "ok", "text": "review: reviewer at review-light, security reviewer, validator" }
+        { "kind": "ok", "text": "review: reviewer at review, security reviewer, validator" }
       ]
     },
     {
@@ -56,9 +56,7 @@
       "duration": 6,
       "lines": [
         { "kind": "cmd", "text": "{{cli}} wt merge --ready" },
-        { "kind": "ok", "text": "✓ login-fix fast-forward" },
-        { "kind": "ok", "text": "✓ rate-limit fast-forward" },
-        { "kind": "dim", "text": "· docs-sync held: no verdict" }
+        { "kind": "ok", "text": "merged: login-fix, rate-limit; skipped: -" }
       ]
     }
   ]

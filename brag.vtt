@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+An agent claims its own worktree, so two sessions never edit the same checkout.
+
+00:00:06.000 --> 00:00:12.000
+A passing test run shrinks to one line: 93% fewer tokens. Failures still show in full.
+
+00:00:12.000 --> 00:00:18.000
+Review lenses read the diff and pick the reviewers it needs.
+
+00:00:18.000 --> 00:00:24.000
+The team channel flags when a teammate's claim touches the same file.
+
+00:00:24.000 --> 00:00:30.000
+The merge gate lands only branches with green CI and a MERGE verdict.

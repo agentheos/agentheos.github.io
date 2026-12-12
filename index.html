@@ -15,12 +15,12 @@
 <meta property="og:title" content="Agentheos: coordinate parallel AI coding agents">
 <meta property="og:description" content="Run many Claude Code and GitHub Copilot sessions over many repos without them stepping on each other. The CLI is agtos.">
 <meta property="og:site_name" content="Agentheos">
-<meta property="og:image" content="https://agentheos.dev/social.png?v=3">
+<meta property="og:image" content="https://agentheos.dev/social.png?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agentheos: run many AI agents, merge with confidence. A terminal shows agtos wt merge --ready landing two reviewed branches and holding one.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://agentheos.dev/">
-<meta name="twitter:image" content="https://agentheos.dev/social.png?v=3">
+<meta name="twitter:image" content="https://agentheos.dev/social.png?v=4">
 <meta name="twitter:image:alt" content="Agentheos: run many AI agents, merge with confidence. A terminal shows agtos wt merge --ready landing two reviewed branches and holding one.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agentheos","alternateName":"agtos","url":"https://agentheos.dev/","description":"Run many Claude Code and GitHub Copilot sessions over many repos without them stepping on each other. The CLI is agtos.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareRequirements":"Node 22.20 or later","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://agentheos.dev/social.png"}
@@ -219,7 +219,7 @@
 
   .aside { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-2); font-size: 15px; margin: var(--s3) 0 0; }
 
-  /* extension: ticked list beside a mock Desk view (example data) */
+  /* extension: ticked list beside a mock HQ view (example data) */
   .ticks { list-style: none; margin: 0; padding: 0; }
   .ticks li { position: relative; padding: 10px 0 10px 30px; color: var(--text-2); font-size: 15.5px; }
   .ticks li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 12px; height: 7px; border: solid var(--accent-hi); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
@@ -358,7 +358,7 @@
       <button class="vp" type="button" aria-label="Pause video">❚❚</button>
     </div>
     <div class="stats">
-      <div><b>26</b><span>skills built in</span></div>
+      <div><b>21</b><span>skills built in</span></div>
       <div><b>13</b><span>agents</span></div>
       <div><b>7</b><span>review lenses</span></div>
       <div><b>2</b><span>harnesses, one setup</span></div>
@@ -529,7 +529,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <div class="bar-row"><span class="lbl"><code>git log</code>, 40 commits</span><span class="track"><i style="--k:26%"></i></span><b>−74%</b><small>~5,150 → 1,340 tokens</small></div>
           <div class="bar-row"><span class="lbl">Reading a 770-line file</span><span class="track"><i style="--k:40%"></i></span><b>−60%</b><small>~17,200 → 6,900 tokens</small></div>
 <pre class="snip">ℹ tests 70  ℹ pass 70  ℹ fail 0
-<span class="dim">[desk filter: 70 passing tests hidden]</span></pre>
+<span class="dim">[agtos filter: 70 passing tests hidden; AGTOS_FILTER=0 npm test for the full output]</span></pre>
           <p class="note">Measured on the CLI's own repo. <code>agtos tokens</code> totals what it saved.</p>
         </div>
       </div>
@@ -587,8 +587,8 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <li><b>Tune without JSON.</b> Models, pipeline and cache.</li>
         </ul>
       </div>
-      <div class="vsc reveal" role="img" aria-label="The Desk view in VS Code with example data: one decision waiting, two branches ready to merge, and the agent tree">
-        <div class="vsc-top"><b></b><b></b><b></b><span>DESK</span></div>
+      <div class="vsc reveal" role="img" aria-label="The HQ view in VS Code with example data: one decision waiting, two branches ready to merge, and the agent tree">
+        <div class="vsc-top"><b></b><b></b><b></b><span>HQ</span></div>
         <div class="vsc-body">
           <div class="vsc-trunk"><span class="ok">●</span> app <span class="ok">●</span> api <span class="ok">●</span> notes <span class="dim">develop CI</span></div>
           <div class="vsc-need">▲ Needs you: <span class="wait">1 decision waiting</span></div>
@@ -605,7 +605,7 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <div class="vsc-row sub"><span>reviewer</span><span class="dim">opus/high · running</span></div>
           <div class="vsc-row sub"><span>validator</span><span class="dim">sonnet/medium · done</span></div>
         </div>
-        <div class="vsc-status">◆ 1 · Desk</div>
+        <div class="vsc-status">◆ 1</div>
       </div>
     </div>
   </section>
@@ -617,13 +617,13 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
       <p class="intro">One install for Claude Code and Copilot. Your own skills load beside them.</p>
       <div class="kit">
         <div class="reveal"><h3>Plan</h3><p>Start the day, shape the work.</p>
-          <div class="who"><span class="tag">kickoff</span><span class="tag">planner</span><span class="tag">product-owner</span><span class="tag">grill</span><span class="tag">decide</span></div></div>
+          <div class="who"><span class="tag">kickoff</span><span class="tag">developer</span><span class="tag">planner</span><span class="tag">product-owner</span><span class="tag">decide</span><span class="tag">change-map</span></div></div>
         <div class="reveal"><h3>Build</h3><p>Delegate and write the change.</p>
-          <div class="who"><span class="tag">orchestrate</span><span class="tag">fix</span><span class="tag">refactor</span><span class="tag">frontend-craft</span><span class="tag">stack-lens</span><span class="tag">ponytail</span></div></div>
+          <div class="who"><span class="tag">orchestrate</span><span class="tag">fix</span><span class="tag">refactor</span><span class="tag">frontend-craft</span><span class="tag">stack-lens</span><span class="tag">ponytail</span><span class="tag">skill-authoring</span></div></div>
         <div class="reveal"><h3>Prove</h3><p>Review it and prove it works.</p>
-          <div class="who"><span class="tag">validate</span><span class="tag">ponytail-review</span><span class="tag">structure-rubric</span><span class="tag">post-review</span><span class="tag">ponytail-audit</span></div></div>
+          <div class="who"><span class="tag">validate</span><span class="tag">ponytail-review</span><span class="tag">structure-rubric</span><span class="tag">post-review</span></div></div>
         <div class="reveal"><h3>Run</h3><p>Watch the board, close the day.</p>
-          <div class="who"><span class="tag">monitor</span><span class="tag">handoff</span><span class="tag">walkthrough</span><span class="tag">retro</span><span class="tag">untangle</span></div></div>
+          <div class="who"><span class="tag">monitor</span><span class="tag">handoff</span><span class="tag">walkthrough</span><span class="tag">plain-voice</span></div></div>
       </div>
       <div class="agents reveal"><span>13 agents, each with one job:</span>
         <span class="tag a">lead</span><span class="tag a">implementer</span><span class="tag a">frontend</span><span class="tag a">reviewer</span><span class="tag a">lens-reviewer</span><span class="tag a">structure-reviewer</span><span class="tag a">validator</span><span class="tag a">verifier</span><span class="tag a">proposer</span><span class="tag a">scribe</span><span class="tag a">archiver</span><span class="tag a">ci-triage</span><span class="tag a">pr-reviewer</span>

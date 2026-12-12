@@ -225,6 +225,7 @@
   .road p { margin: 0 0 var(--s2); color: var(--text-2); font-size: 14.5px; }
   .road ul { margin: 0; padding-left: 1.1em; color: var(--text-3); font-size: 14px; line-height: 1.55; }
   .road li + li { margin-top: 4px; }
+  .road > div:last-child { grid-column: 1 / -1; } /* seven cards: the last one spans the row */
 
   .aside { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-2); font-size: 15px; margin: var(--s3) 0 0; }
 
@@ -657,6 +658,8 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
           <ul><li>A ticket becomes a spec change and todos in one step</li><li>Connector templates, with Jira and Confluence as worked examples</li><li>Specs and release notes published to the wiki for you</li></ul></div>
         <div class="reveal"><span class="tag plan">planned</span><h3>Dashboard</h3><p>One app, with a page for each feature you switch on.</p>
           <ul><li>Reviews, the claims board, checks and each pull request in one place</li><li>A code graph from each requirement to the files that serve it</li><li>Any page inside a VS Code panel</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>Team channel</h3><p>Every change in flight, posted where your team already talks.</p>
+          <ul><li>A change board on the channel with each change and its state</li><li>One VS Code extension and one settings page to set it up</li><li>The channel as a page in the dashboard</li></ul></div>
         <div class="reveal"><span class="tag plan">planned</span><h3>Outcomes report</h3><p>See what your agents cost and what they delivered.</p>
           <ul><li>Tokens and cost per change</li><li>Review rounds and time to merge</li></ul></div>
       </div>

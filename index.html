@@ -300,7 +300,7 @@
     nav a:hover { color: var(--text); }
     .btn:hover { background: var(--accent-hi); }
     .vp:hover { opacity: 1; }
-    .kit .tag:hover { border-color: var(--accent); color: var(--text); }
+    .kit .tag:not(.plan):hover { border-color: var(--accent); color: var(--text); }
   }
 
   /* three terminals side by side need about 1024px; below that, stack them */
@@ -636,15 +636,15 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
     <div class="wrap">
       <span class="kicker">What's next</span>
       <h2>Planned, not shipped yet</h2>
-      <p class="intro">Add-ons we are building after the first release. Each ships as its own package.</p>
+      <p class="intro">Add-ons that ship after the first release, each as its own package.</p>
       <div class="kit">
         <div class="reveal"><h3>Review and remote checks</h3><p>Reviews and checks run on another machine, so yours stays free.</p>
           <div class="who"><span class="tag plan">planned</span></div></div>
-        <div class="reveal"><h3>MCP server</h3><p>Your agents read and update the team's work through MCP.</p>
+        <div class="reveal"><h3>MCP server</h3><p>Any MCP agent reads your todos, checks the board and records decisions.</p>
           <div class="who"><span class="tag plan">planned</span></div></div>
         <div class="reveal"><h3>Ticket and tracking connectors</h3><p>Jira and similar trackers kept in sync with the board.</p>
           <div class="who"><span class="tag plan">planned</span></div></div>
-        <div class="reveal"><h3>Dashboard</h3><p>One view that brings it all together.</p>
+        <div class="reveal"><h3>Dashboard</h3><p>One view over the board, reviews, checks and tickets.</p>
           <div class="who"><span class="tag plan">planned</span></div></div>
       </div>
     </div>

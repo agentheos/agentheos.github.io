@@ -216,6 +216,7 @@
   .agents { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .agents > span { color: var(--text-2); font-size: 14.5px; margin-right: var(--s1); }
   .tag.a { color: var(--accent-hi); border-color: #2A789066; }
+  .tag.plan { color: #D9A55B; border-color: #D9A55B55; }
 
   .aside { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-2); font-size: 15px; margin: var(--s3) 0 0; }
 
@@ -627,6 +628,24 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
       </div>
       <div class="agents reveal"><span>13 agents, each with one job:</span>
         <span class="tag a">lead</span><span class="tag a">implementer</span><span class="tag a">frontend</span><span class="tag a">reviewer</span><span class="tag a">lens-reviewer</span><span class="tag a">structure-reviewer</span><span class="tag a">validator</span><span class="tag a">verifier</span><span class="tag a">proposer</span><span class="tag a">scribe</span><span class="tag a">archiver</span><span class="tag a">ci-triage</span><span class="tag a">pr-reviewer</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="wrap">
+      <span class="kicker">What's next</span>
+      <h2>Planned, not shipped yet</h2>
+      <p class="intro">Add-ons we are building after the first release. Each ships as its own package.</p>
+      <div class="kit">
+        <div class="reveal"><h3>Review and remote checks</h3><p>Reviews and checks run on another machine, so yours stays free.</p>
+          <div class="who"><span class="tag plan">planned</span></div></div>
+        <div class="reveal"><h3>MCP server</h3><p>Your agents read and update the team's work through MCP.</p>
+          <div class="who"><span class="tag plan">planned</span></div></div>
+        <div class="reveal"><h3>Ticket and tracking connectors</h3><p>Jira and similar trackers kept in sync with the board.</p>
+          <div class="who"><span class="tag plan">planned</span></div></div>
+        <div class="reveal"><h3>Dashboard</h3><p>One view that brings it all together.</p>
+          <div class="who"><span class="tag plan">planned</span></div></div>
       </div>
     </div>
   </section>

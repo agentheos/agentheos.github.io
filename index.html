@@ -216,6 +216,16 @@
   .agents { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .agents > span { color: var(--text-2); font-size: 14.5px; margin-right: var(--s1); }
   .tag.a { color: var(--accent-hi); border-color: #2A789066; }
+  .tag.plan { color: #D9A55B; border-color: #D9A55B55; }
+
+  /* planned add-ons */
+  .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .road > div { border: 1px solid var(--line); border-radius: 12px; padding: var(--s3); background: var(--surface); }
+  .road h3 { font-size: 1rem; font-weight: 600; margin: var(--s2) 0 4px; }
+  .road p { margin: 0 0 var(--s2); color: var(--text-2); font-size: 14.5px; }
+  .road ul { margin: 0; padding-left: 1.1em; color: var(--text-3); font-size: 14px; line-height: 1.55; }
+  .road li + li { margin-top: 4px; }
+  .road > div:last-child { grid-column: 1 / -1; } /* seven cards: the last one spans the row */
 
   .aside { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-2); font-size: 15px; margin: var(--s3) 0 0; }
 
@@ -303,7 +313,8 @@
   }
 
   /* three terminals side by side need about 1024px; below that, stack them */
-  @media (max-width: 1023px) { .terms { grid-template-columns: 1fr; } }
+  @media (max-width: 1023px) { .terms { grid-template-columns: 1fr; } .road { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .road { grid-template-columns: 1fr; } }
 
   @media (max-width: 760px) {
     .hero { padding: var(--s5) 0 var(--s4); }
@@ -627,6 +638,30 @@ board: <span class="ok">MERGE @4f2a9c1 by opus/high</span></pre>
       </div>
       <div class="agents reveal"><span>13 agents, each with one job:</span>
         <span class="tag a">lead</span><span class="tag a">implementer</span><span class="tag a">frontend</span><span class="tag a">reviewer</span><span class="tag a">lens-reviewer</span><span class="tag a">structure-reviewer</span><span class="tag a">validator</span><span class="tag a">verifier</span><span class="tag a">proposer</span><span class="tag a">scribe</span><span class="tag a">archiver</span><span class="tag a">ci-triage</span><span class="tag a">pr-reviewer</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="wrap">
+      <span class="kicker">What's next</span>
+      <h2>Planned, not shipped yet</h2>
+      <p class="intro">Add-ons that ship after the first release, each as its own package.</p>
+      <div class="road">
+        <div class="reveal"><span class="tag plan">planned</span><h3>Spec-aware review</h3><p>Every pull request checked against the specs it claims to meet.</p>
+          <ul><li>Links each requirement to the code that serves it and the tests that prove it</li><li>A score, inline findings and a report your team can walk</li><li>A commit status that can hold the merge</li><li>Later: agents fix the findings themselves, in at most two rounds</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>Remote checks</h3><p>Shared check hosts your company runs for itself.</p>
+          <ul><li>A template to run the check hosts and shared servers on AWS or one machine</li><li>Versioned server images, so every run starts the same</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>MCP server</h3><p>Agents read the team's state through MCP instead of long command output.</p>
+          <ul><li>Todos, claims, verdicts and decisions as short reads</li><li>Writes limited to what each agent's role allows</li><li>One read layer for agents and the dashboard</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>Ticket and wiki connectors</h3><p>Tickets become work, and specs land in your wiki.</p>
+          <ul><li>A ticket becomes a spec change and todos in one step</li><li>Connector templates, with Jira and Confluence as worked examples</li><li>Specs and release notes published to the wiki for you</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>Dashboard</h3><p>One app, with a page for each feature you switch on.</p>
+          <ul><li>Reviews, the claims board, checks and each pull request in one place</li><li>A code graph from each requirement to the files that serve it</li><li>Any page inside a VS Code panel</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>Team channel: change board</h3><p>The channel you share today gains a live board of every change in flight.</p>
+          <ul><li>A change board on the channel with each change and its state</li><li>One VS Code extension and one settings page to set it up</li><li>The channel as a page in the dashboard</li></ul></div>
+        <div class="reveal"><span class="tag plan">planned</span><h3>Outcomes report</h3><p>What your agents cost in money, next to what they delivered.</p>
+          <ul><li>Cost per change, not just tokens</li><li>Shown beside the review rounds and time to merge that <code>agtos report</code> gives today</li></ul></div>
       </div>
     </div>
   </section>

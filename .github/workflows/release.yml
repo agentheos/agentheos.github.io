@@ -1,0 +1,133 @@
+# Runs for this repo only, like ci.yml. Tags and publishes a release when a "Release ..." squash lands
+# on main, then merges main back into develop so the next release PR shows only new work.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One release at a time; a second push waits instead of racing the tag and the sync.
+# GitHub keeps only one waiting run, so a third push replaces it: the Tag step makes up for that.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # the deploy key lives in this environment, which only main may deploy from
+    environment: release
+    # write for the tag and release; issues for the failed-run report
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      # Default token credentials: the tag push and the release use GITHUB_TOKEN. Full history for tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # Tags every "Release ..." commit on main's first-parent line since the last version tag, oldest
+      # first, so the tag of a replaced waiting run is made here. No such commit: no tag.
+      - name: Tag
+        id: tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # HEAD is main's head now, which may be newer than this run's push
+          pending=()
+          while read -r sha; do
+            if [[ -n $(git tag --points-at "$sha" -l 'v*') ]]; then
+              break
+            fi
+            # untrusted text: kept in a variable, never interpolated into the script
+            subject=$(git log -1 --format=%s "$sha")
+            if [[ "$subject" == "Release "* ]]; then
+              pending=("$sha" "${pending[@]}")
+            fi
+          done < <(git rev-list --first-parent HEAD)
+
+          tags=()
+          for sha in "${pending[@]}"; do
+            subject=$(git log -1 --format=%s "$sha")
+            # squash merges append " (#N)" to the PR title, so allow that suffix
+            if [[ "$subject" =~ ^Release\ (v[0-9]{4}\.[0-9]{2}\.[0-9]{2})(-([0-9]+))?(\ \(\#[0-9]+\))?$ ]]; then
+              base=${BASH_REMATCH[1]}
+              tag=$base${BASH_REMATCH[2]}
+              # a taken v2026.12.12-2 goes on to -3, not -2-2
+              n=$((10#${BASH_REMATCH[3]:-1}))
+            else
+              base=v$(date -u +%Y.%m.%d)
+              tag=$base
+              n=1
+            fi
+            # the check also sees tags made earlier in this loop, which are local until the push
+            while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do
+              n=$((n + 1))
+              tag=$base-$n
+            done
+            git tag -a "$tag" -m "$tag" "$sha"
+            # oldest first: a failed push leaves the rest for a re-run, whose walk stops at the last pushed tag
+            git push origin "refs/tags/$tag"
+            tags+=("$tag")
+          done
+
+          # only the tags made by this run; the Sync step names the last one
+          echo "tags=${tags[*]}" >> "$GITHUB_OUTPUT"
+
+      # Makes a release for every version tag on main that has none, oldest first, so --generate-notes
+      # compares each release with the one before it. A tag whose release failed earlier is caught up here.
+      - name: Release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          released=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          # tag names come from git, not from untrusted text
+          for tag in $(git tag --merged HEAD -l 'v*' --sort=creatordate); do
+            if ! grep -qxF "$tag" <<< "$released"; then
+              gh release create "$tag" --generate-notes --verify-tag
+            fi
+          done
+
+      # A second checkout with the deploy key, in its own folder: the first one keeps the token credentials.
+      # Develop is protected; the deploy key is the bypass actor that may push to it.
+      - name: Check out develop
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          fetch-depth: 0
+          path: develop
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+
+      # Main's content came from develop, so this merge changes no file; it only makes main's commit an ancestor.
+      - name: Sync main into develop
+        working-directory: develop
+        env:
+          TAGS: ${{ steps.tag.outputs.tags }}
+        run: |
+          REF=${TAGS##* }
+          REF=${REF:-$GITHUB_SHA}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if ! git merge --no-ff origin/main -m "Sync main $REF into develop"; then
+            git merge --abort
+            echo "Merging main into develop conflicts."
+            exit 1
+          fi
+          git push origin develop
+
+      # Nothing is forced: report the failure and leave the fix to a person.
+      - name: Report failed run
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "Release workflow failed" \
+            --body "The release workflow failed. Likely reasons: RELEASE_DEPLOY_KEY is missing or not allowed to push to develop; main and develop conflict; the tag or release step failed. Check the run, then fix it by hand. Nothing was forced. Run: $RUN_URL"

@@ -18,7 +18,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "social.png")
 W, H, K = 1200, 630, 2  # draw at 2x, then downsample for clean edges
 BG, SURFACE, LINE = "#0F1115", "#151A21", "#232B35"
 TEXT, TEXT2, TEXT3 = "#F7F7F5", "#A9B4BF", "#808C99"
-ACCENT, BRAND, OK, WAIT = "#3B97B2", "#173F59", "#5BBF8A", "#D9A55B"
+ACCENT, BRAND, OK = "#3B97B2", "#173F59", "#5BBF8A"
 
 INTER = os.path.join(ROOT, "fonts", "InterVariable.woff2")
 MONO_CANDIDATES = [os.environ.get("MONO_FONT", ""),
@@ -98,11 +98,9 @@ m = mono(17)
 y0, lh = ty + 78, 32
 d.text((s(tx + 26), s(y0)), "$", font=m, fill=ACCENT, anchor="ls")
 d.text((s(tx + 46), s(y0)), f"{FACTS['cli']} wt merge --ready", font=m, fill=TEXT, anchor="ls")
-rows = [("✓ login-fix", "MERGE @4f2a9c1", OK), ("✓ rate-limit", "MERGE @b71e03d", OK), ("· docs-sync", "held: no verdict", WAIT)]
-for i, (a, b, c) in enumerate(rows):
-    y = y0 + lh * (i + 1)
-    d.text((s(tx + 26), s(y)), a, font=m, fill=c, anchor="ls")
-    d.text((s(tx + 196), s(y)), b, font=m, fill=c if c == WAIT else TEXT2, anchor="ls")
+# the one line merge --ready prints (lib/wt-merge.mjs), split where it wraps
+d.text((s(tx + 26), s(y0 + lh)), "merged: login-fix, rate-limit;", font=m, fill=OK, anchor="ls")
+d.text((s(tx + 26), s(y0 + lh * 2)), "skipped: -", font=m, fill=TEXT2, anchor="ls")
 
 # two stat tiles
 tiles = [(664, "−" + FACTS["passingRunSaving"], OK, ["tokens on a passing", "test run"]),

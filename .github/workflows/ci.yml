@@ -36,6 +36,9 @@ jobs:
           node-version: 22
       # The audit scored performance 0.99 locally; hosted runners vary by
       # several points, so the floor in lighthouserc.json is 0.9, not 0.99.
+      # Page weight is limited by type, with no total and no media limit: the
+      # hero video downloads whole on a runner (184,695 bytes) but by range
+      # locally (357 bytes), so a total would not be the same twice.
       - run: npx --yes @lhci/cli@0.18.0 autorun
 
   links:

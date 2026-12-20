@@ -1,0 +1,19 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": ".",
+      "url": ["/index.html", "/404.html"],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "resource-summary:document:size": ["error", { "maxNumericValue": 25000 }],
+        "resource-summary:font:size": ["error", { "maxNumericValue": 400000 }],
+        "resource-summary:image:size": ["error", { "maxNumericValue": 70000 }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+  }
+}
